@@ -21,7 +21,7 @@ export const signInWithGoogle = async (): Promise<void> => {
       await signInWithRedirect(auth, provider);
     } else {
       await signInWithPopup(auth, provider);
-      trackEvent('sign_in', { method: 'google' });
+      trackEvent('sign_in', { login_method: 'google' });
     }
   } catch (error) {
     console.error('로그인 실패', error);
@@ -33,7 +33,7 @@ export const signInWithGoogle = async (): Promise<void> => {
 export const getGoogleRedirectResult = async (): Promise<User | null> => {
   try {
     const result = await getRedirectResult(auth);
-    if (result) trackEvent('sign_in', { method: 'google' });
+    if (result) trackEvent('sign_in', { login_method: 'google' });
     return result ? result.user : null;
   } catch (error) {
     console.error('리다이렉트 결과 가져오기 실패', error);
