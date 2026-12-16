@@ -1,4 +1,5 @@
 import { deleteImage } from "@/firebase/image";
+import { trackEvent } from "@/firebase/analytics";
 import { QUERY_KEYS } from "@/lib/constants";
 import type { UseMutationCallback } from "@/types";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -17,6 +18,7 @@ export function useDeleteImage(
       storagePath: string;
     }) => deleteImage(projectId, imageId, storagePath),
     onSuccess: () => {
+      trackEvent('image_delete', { day_number: dayNumber });
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.images.byDay(projectId, dayNumber),
       });

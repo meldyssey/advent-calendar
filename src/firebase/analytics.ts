@@ -18,6 +18,8 @@ const analyticsReady: Promise<Analytics | null> = isSupported()
     return null;
   });
 
+type EventParams = Record<string, string | number | boolean>;
+
 // 초기 page_view는 Firebase가 자동으로 전송하므로 여기서는 라우트 변경만 기록한다.
 export async function trackPageView(pagePath: string): Promise<void> {
   const instance = await analyticsReady;
@@ -28,4 +30,11 @@ export async function trackPageView(pagePath: string): Promise<void> {
     page_location: window.location.href,
     page_title: document.title,
   });
+}
+
+export async function trackEvent(name: string, params?: EventParams): Promise<void> {
+  const instance = await analyticsReady;
+  if (!instance) return;
+
+  logEvent(instance, name, params);
 }
