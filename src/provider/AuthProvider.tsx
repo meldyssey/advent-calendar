@@ -1,5 +1,5 @@
 import { AuthContext } from "@/context/AuthContext";
-import { getGoogleRedirectResult } from "@/firebase/auth";
+import { getGoogleRedirectResult, trackPendingSignIn } from "@/firebase/auth";
 import { auth } from "@/firebase/config";
 import { createOrUpdateUser } from "@/firebase/user";
 import { onAuthStateChanged, type User } from "firebase/auth";
@@ -50,6 +50,9 @@ export default function AuthProvider({ children }: { children: ReactNode }) {
         if (!isMounted.current) return; // 컴포넌트가 언마운트되면 상태 업데이트 방지
 
         if (currentUser) {
+          // 리다이렉트 로그인 복귀 직후에만 sign_in 기록 (세션 플래그 기반, 한 번만)
+          trackPendingSignIn();
+
           // 기존 user와 다를 경우에만 createOrUpdateUser 실행 (중복 방지)
           if (!user || user.uid !== currentUser.uid) {
             await createOrUpdateUser(
