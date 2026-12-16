@@ -12,7 +12,7 @@ export function useCreateProject(
   return useMutation({
     mutationFn: createProject,
     onSuccess: (projectId) => {
-      trackEvent('project_create');
+      void trackEvent('project_create');
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.project.list(userId),
       });

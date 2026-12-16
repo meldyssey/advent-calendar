@@ -18,7 +18,7 @@ export function useDeleteImage(
       storagePath: string;
     }) => deleteImage(projectId, imageId, storagePath),
     onSuccess: () => {
-      trackEvent('image_delete', { day_number: dayNumber });
+      void trackEvent('image_delete', { day_number: dayNumber });
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.images.byDay(projectId, dayNumber),
       });

@@ -21,7 +21,7 @@ export function useUploadImage(
       userName: string;
     }) => uploadImage(projectId, dayNumber, file, userId, userName),
     onSuccess: () => {
-      trackEvent('image_upload', { day_number: dayNumber });
+      void trackEvent('image_upload', { day_number: dayNumber });
       queryClient.invalidateQueries({
         queryKey: QUERY_KEYS.images.byDay(projectId, dayNumber),
       });
