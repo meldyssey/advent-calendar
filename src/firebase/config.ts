@@ -27,7 +27,7 @@ const firebaseConfig: FirebaseConfig = {
 };
 
 // Firebase 초기화
-const app: FirebaseApp = initializeApp(firebaseConfig);
+export const app: FirebaseApp = initializeApp(firebaseConfig);
 
 // 서비스 초기화
 export const auth: Auth = getAuth(app);
